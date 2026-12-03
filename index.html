@@ -410,12 +410,13 @@
     <div class="stream-frame">
       <!-- ⚠️ ЗАМЕНИТЕ три ссылки в массиве streamUrls внизу в script на ссылки встраивания из МТС Линк -->
       <iframe id="streamFrame"
-              src="https://vkvideo.ru/live-223723956_456239051"
-              width="100%"
-              allow="camera; microphone; fullscreen; autoplay; picture-in-picture; display-capture"
-              sandbox="allow-same-origin allow-downloads allow-scripts allow-popups allow-forms"
-              allowfullscreen
-              title="Трансляция конференции"></iframe>
+              src="https://vk.ru/video_ext.php?oid=-223723956&id=456239051&hash=1f6d7a05cd0f9191&hd=3" 
+        width="1280" 
+        height="720" 
+        allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;" 
+        frameborder="0" 
+        allowfullscreen></iframe>
+             
     </div>
 
     <!-- Резервный выход: открыть эфир напрямую, если iframe не работает -->
@@ -717,7 +718,7 @@
   // скопировать ссылку на мероприятие, формат https://my.mts-link.ru/...).
   // НЕ используйте ссылки вида mts-link.webinar.ru — они ведут в приложение, а не во фрейм.
   const streamUrls = {
-    main:     "https://vkvideo.ru/live-223723956_456239051",
+    main:     "https://vk.ru/video_ext.php?oid=-223723956&id=456239051&hash=1f6d7a05cd0f9191&hd=3",
     workshop: "https://my.mts-link.ru/ССЫЛКА_МАСТЕРСКАЯ",
     hood:     "https://my.mts-link.ru/ССЫЛКА_ПОД_КАПОТОМ"
   };
