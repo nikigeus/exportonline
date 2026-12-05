@@ -86,13 +86,21 @@
   }
   .logo img { height: 44px; display: block; }
 
-  /* Бейдж по центру шапки */
+  /* Меню по центру экрана */
   .header-center {
     flex: 1;
     display: flex;
     justify-content: center;
     align-items: center;
-    text-align: center;
+  }
+
+  /* Бейдж по правому краю */
+  .header-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin-left: auto;
+    text-align: right;
   }
   .badge {
     display: inline-block;
@@ -106,13 +114,13 @@
     white-space: nowrap;
   }
 
-  /* Меню — обычные якорные ссылки */
+  /* Меню — обычные якорные ссылки (десктоп) */
   .menu-nav {
     display: flex;
     align-items: center;
     gap: 4px;
     flex-wrap: wrap;
-    justify-content: flex-end;
+    justify-content: center;
   }
   .menu-nav a {
     padding: 8px 14px;
@@ -125,6 +133,48 @@
     transition: background .2s, opacity .2s, color .2s;
   }
   .menu-nav a:hover { opacity: 1; color: var(--green); background: rgba(255, 255, 255, .08); }
+
+  /* Выпадающее меню — только на узких экранах */
+  .menu-wrap { position: relative; display: none; }
+  .menu-toggle {
+    padding: 10px 22px;
+    border-radius: 999px;
+    border: 1px solid var(--glass-border);
+    background: rgba(255, 255, 255, .07);
+    color: var(--white);
+    font-family: inherit;
+    font-size: .95rem;
+    font-weight: 600;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: all .25s;
+  }
+  .menu-toggle:hover { background: rgba(255, 255, 255, .16); }
+  .menu-dropdown {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: calc(100% + 10px);
+    min-width: 240px;
+    padding: 10px;
+    display: none;
+    flex-direction: column;
+    gap: 2px;
+    border-radius: 16px;
+    z-index: 200;
+  }
+  .menu-dropdown.open { display: flex; }
+  .menu-dropdown a {
+    display: block;
+    padding: 10px 14px;
+    border-radius: 10px;
+    color: var(--white);
+    text-decoration: none;
+    font-size: .95rem;
+    opacity: .85;
+    transition: background .2s, opacity .2s;
+  }
+  .menu-dropdown a:hover { opacity: 1; color: var(--green); background: rgba(255, 255, 255, .08); }
 
   /* ==== Герой ==== */
   .hero { text-align: center; padding: 70px 0 40px; }
@@ -395,14 +445,17 @@
     .grid-3wide, .org-block { grid-template-columns: 1fr; }
     .partners-grid { grid-template-columns: repeat(3, 1fr); }
     .stream-block { width: 100%; }
-    .header-center { display: none; }
-    .menu-nav { justify-content: flex-end; }
+    /* На узком экране: меню-ссылки скрываем, показываем кнопку «Меню» */
+    .menu-nav { display: none; }
+    .menu-wrap { display: block; }
+    .header-center { justify-content: center; }
   }
   @media (max-width: 720px) {
     .t-time { min-width: 80px; }
     .flip-card { height: 300px; }
     .partners-grid { grid-template-columns: repeat(2, 1fr); }
-    .menu-nav a { padding: 6px 10px; font-size: .85rem; }
+    .badge { font-size: .75rem; padding: 5px 12px; }
+    .header-right { display: none; }
   }
 </style>
 <base target="_blank">
@@ -418,16 +471,30 @@
     <div class="logo"><img src="EO'26-2.png" alt="EXPORT ONLINE'26"></div>
   </div>
 
-  <nav class="menu-nav">
-    <a href="#stream" target="_self">Трансляция</a>
-    <a href="#program" target="_self">Программа</a>
-    <a href="#partners" target="_self">Партнёры</a>
-    <a href="#interactives" target="_self">Интерактивы</a>
-    <a href="#useful" target="_self">Полезное</a>
-    <a href="#faq" target="_self">FAQ</a>
-  </nav>
-
   <div class="header-center">
+    <nav class="menu-nav">
+      <a href="#stream" target="_self">Трансляция</a>
+      <a href="#program" target="_self">Программа</a>
+      <a href="#partners" target="_self">Партнёры</a>
+      <a href="#interactives" target="_self">Интерактивы</a>
+      <a href="#useful" target="_self">Полезное</a>
+      <a href="#faq" target="_self">FAQ</a>
+    </nav>
+
+    <div class="menu-wrap">
+      <button class="menu-toggle" onclick="toggleMenu(event)">Меню ▾</button>
+      <div class="menu-dropdown glass" id="menuDropdown">
+        <a href="#stream" target="_self">Трансляция</a>
+        <a href="#program" target="_self">Программа</a>
+        <a href="#partners" target="_self">Партнёры</a>
+        <a href="#interactives" target="_self">Интерактивы</a>
+        <a href="#useful" target="_self">Полезное</a>
+        <a href="#faq" target="_self">FAQ</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="header-right">
     <span class="badge">● Онлайн-трансляция · 10 декабря · 10:00 МСК</span>
   </div>
 </header>
@@ -852,7 +919,25 @@
   tick();
   setInterval(tick, 1000);
 
-  /* ==== 2. Переключение эфиров ==== */
+  /* ==== 2. Выпадающее меню (только на узком экране) ==== */
+  function toggleMenu(e) {
+    e.stopPropagation();
+    document.getElementById("menuDropdown").classList.toggle("open");
+  }
+  document.addEventListener("click", function(e) {
+    const wrap = document.querySelector(".menu-wrap");
+    if (wrap && !wrap.contains(e.target)) {
+      document.getElementById("menuDropdown").classList.remove("open");
+    }
+  });
+  // Клик по пункту выпадашки — закрыть меню (якорь при этом отработает)
+  document.querySelectorAll("#menuDropdown a").forEach(a => {
+    a.addEventListener("click", () => {
+      document.getElementById("menuDropdown").classList.remove("open");
+    });
+  });
+
+  /* ==== 3. Переключение эфиров ==== */
   // ⚠️ ВСТАВЬТЕ сюда обычные веб-ссылки на мероприятия (формат https://my.mts-link.ru/...).
   const streamUrls = {
     main:     "https://vk.ru/video_ext.php?oid=-223723956&id=456239051&hash=1f6d7a05cd0f9191&hd=3",
@@ -866,7 +951,7 @@
     btn.classList.add("active");
   }
 
-  /* ==== 3. Фильтр программы ==== */
+  /* ==== 4. Фильтр программы ==== */
   function filterProgram(track, btn) {
     document.querySelectorAll(".t-item").forEach(item => {
       item.classList.toggle("hidden", track !== "all" && item.dataset.track !== track);
@@ -875,7 +960,7 @@
     btn.classList.add("active");
   }
 
-  /* ==== 4. Карусель «Полезное» ==== */
+  /* ==== 5. Карусель «Полезное» ==== */
   let currentSlide = 0;
   const totalSlides = 4;
 
