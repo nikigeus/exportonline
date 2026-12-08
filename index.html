@@ -526,13 +526,12 @@
       <span class="live">Прямая трансляция</span>
     </div>
     <div class="stream-frame">
-      <iframe id="streamFrame"
-              src="https://vk.ru/video_ext.php?oid=-223723956&id=456239051&hash=1f6d7a05cd0f9191&hd=3"
-        width="1280"
-        height="720"
-        allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;"
-        frameborder="0"
-        allowfullscreen></iframe>
+      <script src=«https://facecast.net/w/js/iframe.js»></script>
+<iframe id=«279u46» 
+  onload=«fc_load_iframe(this, ‘dynamic_ar’)» 
+  style=«border:none» 
+  allow=«autoplay; fullscreen» 
+  allowfullscreen></iframe>
     </div>
 
     <!-- Кнопки переключения эфиров — под фреймом -->
@@ -940,13 +939,16 @@
   /* ==== 3. Переключение эфиров ==== */
   // ⚠️ ВСТАВЬТЕ сюда обычные веб-ссылки на мероприятия (формат https://my.mts-link.ru/...).
   const streamUrls = {
-    main:     "https://vk.ru/video_ext.php?oid=-223723956&id=456239051&hash=1f6d7a05cd0f9191&hd=3",
+    main:      "",   // Facecast: src не нужен, плеер подставляется скриптом fc_load_iframe
     workshop: "https://my.mts-link.ru/ССЫЛКА_МАСТЕРСКАЯ",
     hood:     "https://my.mts-link.ru/ССЫЛКА_ПОД_КАПОТОМ"
   };
 
-  function setStream(key, btn) {
-    document.getElementById("streamFrame").src = streamUrls[key];
+    function setStream(key, btn) {
+    if (streamUrls[key]) {
+      document.getElementById("streamFrame").src = streamUrls[key];
+    }
+    // для ключа main src не трогаем — плеером управляет fc_load_iframe
     document.querySelectorAll(".s-btn").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
   }
