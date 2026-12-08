@@ -232,12 +232,21 @@
     background: #000;
     border: 1px solid var(--glass-border);
   }
+  
   .stream-frame iframe {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     border: 0;
+  }
+
+  /* Стили для переключения фреймов */
+  .stream-iframe {
+    display: none !important;
+  }
+  .stream-iframe.active-stream {
+    display: block !important;
   }
 
   .stream-btns {
@@ -501,9 +510,29 @@
     <div class="stream-head">
       <span class="live">Прямая трансляция</span>
     </div>
-       <div class="stream-frame">
+    
+    <div class="stream-frame">
       <script src="https://facecast.net/w/js/iframe.js"></script>
+
+      <!-- Главная сцена (ID: 279u46) -->
       <iframe id="279u46"
+              class="stream-iframe active-stream"
+              onload="fc_load_iframe(this, 'dynamic_ar')"
+              style="border:none; position:absolute; inset:0; width:100%; height:100%;"
+              allow="autoplay; fullscreen"
+              allowfullscreen></iframe>
+
+      <!-- Практическая мастерская (ТЕСТ: используем тот же ID) -->
+      <iframe id="workshop_test_id"
+              class="stream-iframe"
+              onload="fc_load_iframe(this, 'dynamic_ar')"
+              style="border:none; position:absolute; inset:0; width:100%; height:100%;"
+              allow="autoplay; fullscreen"
+              allowfullscreen></iframe>
+
+      <!-- Под капотом (ТЕСТ: используем тот же ID) -->
+      <iframe id="hood_test_id"
+              class="stream-iframe"
               onload="fc_load_iframe(this, 'dynamic_ar')"
               style="border:none; position:absolute; inset:0; width:100%; height:100%;"
               allow="autoplay; fullscreen"
@@ -899,17 +928,30 @@
     });
   });
 
-  const streamUrls = {
-    main:      "",
-    workshop: "https://my.mts-link.ru/ССЫЛКА_МАСТЕРСКАЯ",
-    hood:     "https://my.mts-link.ru/ССЫЛКА_ПОД_КАПОТОМ"
+  /* --- Переключение эфиров --- */
+  // Сопоставляем ключи кнопок с ID наших фреймов
+  const streamFrameIds = {
+    main:     "279u46",
+    workshop: "workshop_test_id", // <-- при получении нового ID заменить здесь
+    hood:     "hood_test_id"      // <-- при получении нового ID заменить здесь
   };
 
   function setStream(key, btn) {
-    if (streamUrls[key]) {
-      document.getElementById("279u46").src = streamUrls[key];
+    // 1. Скрываем все фреймы
+    document.querySelectorAll(".stream-iframe").forEach(frame => {
+      frame.classList.remove("active-stream");
+    });
+
+    // 2. Показываем нужный
+    const activeFrameId = streamFrameIds[key];
+    if (activeFrameId) {
+      const activeFrame = document.getElementById(activeFrameId);
+      if (activeFrame) {
+        activeFrame.classList.add("active-stream");
+      }
     }
-    // для ключа main src не трогаем — плеером управляет fc_load_iframe
+
+    // 3. Переключаем активную кнопку
     document.querySelectorAll(".s-btn").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
   }
