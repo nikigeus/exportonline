@@ -24,7 +24,6 @@
     background: #0b1020;
   }
 
-  /* ==== Плавно переливающийся градиент ==== */
   .bg {
     position: fixed;
     inset: 0;
@@ -39,7 +38,6 @@
     100% { background-position: 0% 50%; }
   }
 
-  /* ==== Статичная картинка в правом нижнем углу ==== */
   .bg-arrow {
     position: fixed;
     right: 0;
@@ -51,7 +49,6 @@
     height: auto;
   }
 
-  /* ==== Базовый glass-блок ==== */
   .glass {
     background: var(--glass-bg);
     border: 1px solid var(--glass-border);
@@ -64,7 +61,6 @@
 
   .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
 
-  /* ==== Шапка на всю ширину ==== */
   header {
     position: sticky;
     top: 0;
@@ -86,7 +82,6 @@
   }
   .logo img { height: 44px; display: block; }
 
-  /* Меню по центру экрана */
   .header-center {
     flex: 1;
     display: flex;
@@ -94,7 +89,6 @@
     align-items: center;
   }
 
-  /* Бейдж по правому краю */
   .header-right {
     display: flex;
     align-items: center;
@@ -114,7 +108,6 @@
     white-space: nowrap;
   }
 
-  /* Меню — обычные якорные ссылки (десктоп) */
   .menu-nav {
     display: flex;
     align-items: center;
@@ -134,7 +127,6 @@
   }
   .menu-nav a:hover { opacity: 1; color: var(--green); background: rgba(255, 255, 255, .08); }
 
-  /* Выпадающее меню — только на узких экранах */
   .menu-wrap { position: relative; display: none; }
   .menu-toggle {
     padding: 10px 22px;
@@ -176,7 +168,6 @@
   }
   .menu-dropdown a:hover { opacity: 1; color: var(--green); background: rgba(255, 255, 255, .08); }
 
-  /* ==== Герой ==== */
   .hero { text-align: center; padding: 70px 0 40px; }
   .hero h1 {
     font-size: clamp(2.4rem, 6vw, 4.4rem);
@@ -187,7 +178,6 @@
   }
   .hero p { max-width: 640px; margin: 0 auto 32px; opacity: .85; font-size: 1.05rem; }
 
-  /* ==== Таймер — единый блок ==== */
   .countdown { display: flex; justify-content: center; margin-bottom: 48px; }
   .countdown-block {
     display: flex;
@@ -207,7 +197,6 @@
   .count-item b { display: block; font-size: 2rem; font-variant-numeric: tabular-nums; }
   .count-item small { opacity: .7; text-transform: uppercase; letter-spacing: 1px; font-size: .7rem; }
 
-  /* ==== Трансляция ==== */
   .stream-section { padding: 0 20px 70px; display: flex; justify-content: center; }
   .stream-block { padding: 28px; width: 66.666%; max-width: 1180px; }
   .stream-head {
@@ -251,7 +240,6 @@
     border: 0;
   }
 
-  /* Кнопки переключения эфиров — под фреймом */
   .stream-btns {
     display: flex;
     gap: 10px;
@@ -275,12 +263,10 @@
   .s-btn:hover { background: rgba(255, 255, 255, .16); }
   .s-btn.active { background: var(--blue); border-color: var(--blue); box-shadow: 0 0 18px rgba(37, 99, 235, .55); }
 
-  /* ==== Секции ==== */
   section { padding: 70px 0; }
   .section-title { font-size: clamp(1.5rem, 3vw, 2.2rem); margin-bottom: 8px; text-align: center; }
   .section-sub { text-align: center; opacity: .75; margin-bottom: 40px; }
 
-  /* ==== Программа ==== */
   .filter-btns { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 34px; }
   .f-btn {
     padding: 9px 20px;
@@ -316,7 +302,6 @@
   .tag-workshop { background: rgba(34, 197, 94, .22);  color: #86efac; border: 1px solid rgba(34, 197, 94, .6); }
   .tag-hood     { background: rgba(239, 68, 68, .22);  color: #fca5a5; border: 1px solid rgba(239, 68, 68, .6); }
 
-  /* ==== Партнёры — сетка логотипов без фоновых блоков ==== */
   .partners-grid {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
@@ -331,7 +316,6 @@
     object-fit: contain;
   }
 
-  /* ==== Интерактивы ==== */
   .grid-3wide { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
   .flip-card { perspective: 1400px; height: 340px; display: block; text-decoration: none; }
   .flip-inner {
@@ -364,7 +348,6 @@
     color: var(--white);
     background: linear-gradient(transparent, rgba(5, 10, 25, .92) 65%);
   }
-  /* Обратная сторона: белая с прозрачностью как у glass-блоков, белый текст */
   .flip-back {
     transform: rotateY(180deg);
     background: var(--glass-bg);
@@ -382,7 +365,6 @@
   .flip-back h4 { margin-bottom: 12px; color: var(--white); }
   .flip-back p { font-size: .92rem; color: var(--white); opacity: .9; }
 
-  /* ==== Полезное: карусель ==== */
   .carousel { position: relative; max-width: 900px; margin: 0 auto; border-radius: 24px; overflow: hidden; border: 1px solid var(--glass-border); }
   .slides { display: flex; transition: transform .7s ease; }
   .slide { min-width: 100%; position: relative; aspect-ratio: 21 / 8; display: block; text-decoration: none; }
@@ -406,7 +388,6 @@
   }
   .dot.active { background: var(--green); box-shadow: 0 0 10px rgba(34, 197, 94, .7); }
 
-  /* ==== Об организаторе ==== */
   .org-block { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; align-items: stretch; }
   .org-text { padding: 34px; }
   .org-text h3 { margin-bottom: 14px; font-size: 1.4rem; }
@@ -432,7 +413,6 @@
     display: block;
   }
 
-  /* ==== FAQ ==== */
   details { margin-bottom: 12px; padding: 18px 24px; }
   summary { cursor: pointer; font-weight: 600; list-style: none; }
   summary::before { content: "+ "; color: var(--blue); font-weight: 800; }
@@ -445,7 +425,6 @@
     .grid-3wide, .org-block { grid-template-columns: 1fr; }
     .partners-grid { grid-template-columns: repeat(3, 1fr); }
     .stream-block { width: 100%; }
-    /* На узком экране: меню-ссылки скрываем, показываем кнопку «Меню» */
     .menu-nav { display: none; }
     .menu-wrap { display: block; }
     .header-center { justify-content: center; }
@@ -465,7 +444,6 @@
 <div class="bg"></div>
 <img class="bg-arrow" src="Arrow.png" alt="">
 
-<!-- ===== ШАПКА ===== -->
 <header class="glass">
   <div class="header-left">
     <div class="logo"><img src="EO'26-2.png" alt="EXPORT ONLINE'26"></div>
@@ -501,7 +479,6 @@
 
 <div class="container">
 
-  <!-- ===== ГЕРОЙ ===== -->
   <section class="hero">
     <h1>EXPORT ONLINE'26</h1>
     <p>Главная онлайн-конференция об экспорте. Дорогие участники! Эта страница — ваш личный доступ к трансляции.
@@ -519,22 +496,20 @@
 
 </div>
 
-<!-- ===== ТРАНСЛЯЦИЯ ===== -->
 <section id="stream" class="stream-section" style="padding-top:0;">
   <div class="glass stream-block">
     <div class="stream-head">
       <span class="live">Прямая трансляция</span>
     </div>
     <div class="stream-frame">
-      <script src=«https://facecast.net/w/js/iframe.js»></script>
-<iframe id=«279u46» 
-  onload=«fc_load_iframe(this, ‘dynamic_ar’)» 
-  style=«border:none» 
-  allow=«autoplay; fullscreen» 
-  allowfullscreen></iframe>
+      <script src="https://facecast.net/w/js/iframe.js"></script>
+      <iframe id="streamFrame"
+              onload="fc_load_iframe(this, 'dynamic_ar')"
+              style="border:none; position:absolute; inset:0; width:100%; height:100%;"
+              allow="autoplay; fullscreen"
+              allowfullscreen></iframe>
     </div>
 
-    <!-- Кнопки переключения эфиров — под фреймом -->
     <div class="stream-btns">
       <button class="s-btn active" onclick="setStream('main', this)">Главная сцена</button>
       <button class="s-btn" onclick="setStream('workshop', this)">Практическая мастерская</button>
@@ -545,7 +520,6 @@
 
 <div class="container">
 
-  <!-- ===== ПРОГРАММА ===== -->
   <section id="program">
     <h2 class="section-title">Программа</h2>
     <p class="section-sub">Время указано по московскому часовому поясу (UTC+3)</p>
@@ -710,7 +684,6 @@
     </div>
   </section>
 
-  <!-- ===== ПАРТНЁРЫ ===== -->
   <section id="partners">
     <h2 class="section-title">Партнёры</h2>
     <p class="section-sub">Организаторы и партнёры конференции</p>
@@ -739,13 +712,11 @@
     </div>
   </section>
 
-  <!-- ===== ИНТЕРАКТИВЫ ===== -->
   <section id="interactives">
     <h2 class="section-title">Интерактивы</h2>
     <p class="section-sub">Попробуйте наши интерактивы прямо во время конференции</p>
 
     <div class="grid-3wide">
-      <!-- Интерактив 1 -->
       <!-- ====== ВСТАВЬТЕ ССЫЛКУ 1 (Экспорт по лицу) в href ниже ====== -->
       <a href="#" class="flip-card" title="Экспорт по лицу">
         <div class="flip-inner">
@@ -760,7 +731,6 @@
         </div>
       </a>
 
-      <!-- Интерактив 2 -->
       <!-- ====== ВСТАВЬТЕ ССЫЛКУ 2 (Инструменты менеджера маркетплейсов) в href ниже ====== -->
       <a href="#" class="flip-card" title="Инструменты менеджера маркетплейсов">
         <div class="flip-inner">
@@ -775,7 +745,6 @@
         </div>
       </a>
 
-      <!-- Интерактив 3 -->
       <!-- ====== ВСТАВЬТЕ ССЫЛКУ 3 (Расскажи РЭЦ) в href ниже ====== -->
       <a href="#" class="flip-card" title="Расскажи РЭЦ">
         <div class="flip-inner">
@@ -792,7 +761,6 @@
     </div>
   </section>
 
-  <!-- ===== ПОЛЕЗНОЕ ===== -->
   <section id="useful">
     <h2 class="section-title">Полезное</h2>
     <p class="section-sub">Инструменты, которые уже доступны</p>
@@ -829,7 +797,6 @@
     </div>
   </section>
 
-  <!-- ===== ОБ ОРГАНИЗАТОРЕ ===== -->
   <section id="organizer">
     <h2 class="section-title">Об организаторе</h2>
 
@@ -851,7 +818,6 @@
     </div>
   </section>
 
-  <!-- ===== FAQ ===== -->
   <section id="faq">
     <h2 class="section-title">Частые вопросы</h2>
     <p class="section-sub">Если не нашли ответ — напишите нам на почту в подвале страницы</p>
@@ -896,7 +862,6 @@
 </footer>
 
 <script>
-  /* ==== 1. Таймер: 10 декабря, 10:00 по Москве ==== */
   const eventDate = new Date("2026-12-10T10:00:00+03:00");
 
   function tick() {
@@ -918,7 +883,6 @@
   tick();
   setInterval(tick, 1000);
 
-  /* ==== 2. Выпадающее меню (только на узком экране) ==== */
   function toggleMenu(e) {
     e.stopPropagation();
     document.getElementById("menuDropdown").classList.toggle("open");
@@ -929,31 +893,26 @@
       document.getElementById("menuDropdown").classList.remove("open");
     }
   });
-  // Клик по пункту выпадашки — закрыть меню (якорь при этом отработает)
   document.querySelectorAll("#menuDropdown a").forEach(a => {
     a.addEventListener("click", () => {
       document.getElementById("menuDropdown").classList.remove("open");
     });
   });
 
-  /* ==== 3. Переключение эфиров ==== */
-  // ⚠️ ВСТАВЬТЕ сюда обычные веб-ссылки на мероприятия (формат https://my.mts-link.ru/...).
   const streamUrls = {
-    main:      "",   // Facecast: src не нужен, плеер подставляется скриптом fc_load_iframe
+    main:      "",
     workshop: "https://my.mts-link.ru/ССЫЛКА_МАСТЕРСКАЯ",
     hood:     "https://my.mts-link.ru/ССЫЛКА_ПОД_КАПОТОМ"
   };
 
-    function setStream(key, btn) {
+  function setStream(key, btn) {
     if (streamUrls[key]) {
       document.getElementById("streamFrame").src = streamUrls[key];
     }
-    // для ключа main src не трогаем — плеером управляет fc_load_iframe
     document.querySelectorAll(".s-btn").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
   }
 
-  /* ==== 4. Фильтр программы ==== */
   function filterProgram(track, btn) {
     document.querySelectorAll(".t-item").forEach(item => {
       item.classList.toggle("hidden", track !== "all" && item.dataset.track !== track);
@@ -962,7 +921,6 @@
     btn.classList.add("active");
   }
 
-  /* ==== 5. Карусель «Полезное» ==== */
   let currentSlide = 0;
   const totalSlides = 4;
 
