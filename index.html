@@ -448,7 +448,7 @@
   }
   .dot.active { background: var(--green); box-shadow: 0 0 10px rgba(34, 197, 94, .7); }
 
-  .org-block { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; align-items: stretch; }
+  .org-block { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; align-items: start; }
   .org-text { padding: 34px; }
   .org-text h3 { margin-bottom: 14px; font-size: 1.4rem; }
   .org-text p { opacity: .88; margin-bottom: 12px; font-size: .97rem; }
@@ -463,7 +463,9 @@
       radial-gradient(circle at 75% 80%, rgba(239, 68, 68, .3), transparent 60%),
       radial-gradient(circle at 60% 40%, rgba(34, 197, 94, .28), transparent 55%),
       rgba(255, 255, 255, .06);
-    min-height: 300px;
+     min-height: 300px;
+    max-height: 500px; /* Ограничиваем максимальную высоту блока */
+    aspect-ratio: 1 / 1; /* Делаем блок квадратным, чтобы картинка смотрелась гармонично */
   }
   .org-visual img {
     width: 100%;
