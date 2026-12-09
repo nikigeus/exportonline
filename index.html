@@ -453,7 +453,7 @@
   .org-text h3 { margin-bottom: 14px; font-size: 1.4rem; }
   .org-text p { opacity: .88; margin-bottom: 12px; font-size: .97rem; }
   .org-visual {
-    padding: 0;
+    padding: 30px; /* Добавили отступы, чтобы логотип не прилипал к краям */
     overflow: hidden;
     display: grid;
     place-items: center;
@@ -468,8 +468,7 @@
   .org-visual img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    border-radius: 24px;
+    object-fit: contain; /* Картинка вписывается в блок целиком, не обрезаясь */
     display: block;
   }
 
