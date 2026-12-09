@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>EXPORT ONLINE'26 — Онлайн-конференция об экспорте</title>
-  <!-- Yandex.Metrika counter -->
+
+<!-- Yandex.Metrika counter -->
 <script type="text/javascript">
     (function(m,e,t,r,i,k,a){
         m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
@@ -17,6 +18,7 @@
 </script>
 <noscript><div><img src="https://mc.yandex.ru/watch/114971046" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
+
 <style>
   :root {
     --blue:   #2563eb;
@@ -34,14 +36,14 @@
     color: var(--white);
     line-height: 1.6;
     overflow-x: hidden;
-    background: #0b1020;
+    background: #001A7B;
   }
 
   .bg {
     position: fixed;
     inset: 0;
     z-index: -2;
-    background: linear-gradient(135deg, #0b1020, #123a6b, #1e6fb8, #38bdf8, #1e6fb8, #123a6b, #0b1020);
+    background: linear-gradient(135deg, #001A7B, #0079F6, #001A7B);
     background-size: 400% 400%;
     animation: bgShift 22s ease-in-out infinite;
   }
@@ -61,6 +63,9 @@
     width: 24vw;
     height: auto;
   }
+  @media (max-width: 720px) {
+    .bg-arrow { width: 38vw; max-width: 180px; opacity: .7; }
+  }
 
   .glass {
     background: var(--glass-bg);
@@ -79,14 +84,15 @@
     top: 0;
     z-index: 100;
     width: 100%;
-    padding: 10px 24px;
+    padding: 10px 144px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
+    background: #015598;
     border-radius: 0;
-    border-left: none;
-    border-right: none;
+    border: none;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
   }
   .header-left {
     display: flex;
@@ -144,8 +150,8 @@
   .menu-toggle {
     padding: 10px 22px;
     border-radius: 999px;
-    border: 1px solid var(--glass-border);
-    background: rgba(255, 255, 255, .07);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, .1);
     color: var(--white);
     font-family: inherit;
     font-size: .95rem;
@@ -154,7 +160,7 @@
     backdrop-filter: blur(10px);
     transition: all .25s;
   }
-  .menu-toggle:hover { background: rgba(255, 255, 255, .16); }
+  .menu-toggle:hover { background: rgba(255, 255, 255, .2); }
   .menu-dropdown {
     position: absolute;
     left: 50%;
@@ -195,9 +201,10 @@
   .countdown-block {
     display: flex;
     justify-content: center;
-    gap: 16px;
+    align-items: center;
+    gap: 8px;
     flex-wrap: wrap;
-    padding: 16px 22px;
+    padding: 16px 26px;
     border-radius: 24px;
     background: var(--glass-bg);
     border: 1px solid var(--glass-border);
@@ -206,36 +213,22 @@
     box-shadow: 0 8px 32px rgba(0, 0, 0, .35),
                 inset 0 1px 0 rgba(255, 255, 255, .25);
   }
-  .count-item { min-width: 92px; text-align: center; }
-  .count-item b { display: block; font-size: 2rem; font-variant-numeric: tabular-nums; }
-  .count-item small { opacity: .7; text-transform: uppercase; letter-spacing: 1px; font-size: .7rem; }
+  .count-item {
+    font-size: 2.4rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 1px;
+    min-width: auto;
+  }
+  .count-sep {
+    font-size: 2.4rem;
+    font-weight: 700;
+    opacity: .7;
+  }
+  .countdown-block.hidden { display: none; }
 
   .stream-section { padding: 0 20px 70px; display: flex; justify-content: center; }
   .stream-block { padding: 28px; width: 66.666%; max-width: 1180px; }
-  .stream-head {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    margin-bottom: 18px;
-  }
-  .live {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-weight: 700;
-    color: var(--red);
-  }
-  .live::before {
-    content: "";
-    width: 10px; height: 10px;
-    border-radius: 50%;
-    background: var(--red);
-    animation: pulse 1.4s infinite;
-  }
-  @keyframes pulse {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, .6); }
-    50%      { box-shadow: 0 0 0 9px rgba(239, 68, 68, 0); }
-  }
 
   .stream-frame {
     position: relative;
@@ -245,7 +238,6 @@
     background: #000;
     border: 1px solid var(--glass-border);
   }
-  
   .stream-frame iframe {
     position: absolute;
     inset: 0;
@@ -254,7 +246,6 @@
     border: 0;
   }
 
-  /* Стили для переключения фреймов */
   .stream-iframe {
     display: none !important;
   }
@@ -307,11 +298,57 @@
   .f-btn.active { background: var(--green); border-color: var(--green); color: #06210f; box-shadow: 0 0 18px rgba(34, 197, 94, .5); }
 
   .timeline { max-width: 820px; margin: 0 auto; }
-  .t-item { display: flex; gap: 20px; padding: 20px 24px; margin-bottom: 14px; align-items: flex-start; }
+  .t-item {
+    display: block;
+    margin-bottom: 14px;
+    padding: 0;
+    overflow: hidden;
+  }
   .t-item.hidden { display: none; }
+  
+  .t-summary {
+    display: flex;
+    gap: 20px;
+    padding: 20px 24px;
+    align-items: flex-start;
+    cursor: pointer;
+    list-style: none;
+    transition: background .2s;
+  }
+  .t-summary:hover { background: rgba(255, 255, 255, .05); }
+  .t-summary::-webkit-details-marker { display: none; }
+  .t-summary::after {
+    content: "+";
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: var(--blue);
+    margin-left: auto;
+    transition: transform .3s;
+    line-height: 1;
+  }
+  details[open] .t-summary::after { content: "–"; }
+  
+  .t-info { flex: 1; }
   .t-time { font-weight: 700; color: var(--green); min-width: 115px; font-variant-numeric: tabular-nums; }
-  .t-item h4 { margin-bottom: 4px; }
-  .t-item p { font-size: .92rem; opacity: .75; margin-bottom: 6px; }
+  .t-item h4 { margin-bottom: 4px; font-size: 1.05rem; }
+  
+  .t-content {
+    padding: 0 24px 20px 24px;
+    font-size: .92rem;
+    opacity: .8;
+    border-top: 1px solid rgba(255, 255, 255, .1);
+    margin-top: 0;
+    padding-top: 16px;
+  }
+  .t-content p { margin-bottom: 8px; }
+  .t-content p:last-child { margin-bottom: 0; }
+
+  @media (max-width: 720px) {
+    .t-summary { flex-direction: column; gap: 8px; padding: 16px 18px; position: relative; }
+    .t-summary::after { position: absolute; right: 16px; top: 16px; }
+    .t-content { padding: 0 18px 16px 18px; }
+  }
+
   .track-tag {
     display: inline-block;
     font-size: .72rem;
@@ -387,10 +424,11 @@
   .flip-back h4 { margin-bottom: 12px; color: var(--white); }
   .flip-back p { font-size: .92rem; color: var(--white); opacity: .9; }
 
-  .carousel { position: relative; max-width: 900px; margin: 0 auto; border-radius: 24px; overflow: hidden; border: 1px solid var(--glass-border); }
+  .carousel { position: relative; max-width: 900px; margin: 0 auto; border-radius: 24px; overflow: hidden; border: 1px solid var(--glass-border); cursor: grab; user-select: none; }
+  .carousel:active { cursor: grabbing; }
   .slides { display: flex; transition: transform .7s ease; }
   .slide { min-width: 100%; position: relative; aspect-ratio: 21 / 8; display: block; text-decoration: none; }
-  .slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .slide img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
   .slide .slide-title {
     position: absolute;
     left: 0; right: 0; bottom: 0;
@@ -446,17 +484,69 @@
   @media (max-width: 900px) {
     .grid-3wide, .org-block { grid-template-columns: 1fr; }
     .partners-grid { grid-template-columns: repeat(3, 1fr); }
-    .stream-block { width: 100%; }
+    
+    .stream-section { padding: 0 12px 50px; }
+    .stream-block { 
+      width: 100%; 
+      padding: 14px; 
+    }
+    .stream-frame {
+      aspect-ratio: auto;
+      height: calc(100vh - 160px);
+      min-height: 400px;
+    }
+
     .menu-nav { display: none; }
     .menu-wrap { display: block; }
     .header-center { justify-content: center; }
-  }
-  @media (max-width: 720px) {
-    .t-time { min-width: 80px; }
-    .flip-card { height: 300px; }
-    .partners-grid { grid-template-columns: repeat(2, 1fr); }
-    .badge { font-size: .75rem; padding: 5px 12px; }
     .header-right { display: none; }
+    
+    .menu-dropdown {
+      background: #0f172a;
+      border: 1px solid #334155;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+    }
+    .menu-dropdown a {
+      color: #ffffff;
+      opacity: 1;
+      font-size: 1rem;
+    }
+    .menu-dropdown a:hover { background: rgba(255, 255, 255, 0.1); color: var(--green); }
+  }
+
+  @media (max-width: 720px) {
+    header { padding: 8px 12px; }
+    .logo img { height: 36px; }
+    .container { padding: 0 14px; }
+    .hero { padding: 44px 0 24px; }
+    .hero p { font-size: .95rem; margin-bottom: 24px; }
+    .countdown-block { padding: 12px 16px; gap: 6px; border-radius: 20px; }
+    .count-item, .count-sep { font-size: 1.8rem; }
+    section { padding: 50px 0; }
+    .section-sub { margin-bottom: 28px; }
+    .flip-card { height: 300px; }
+    .partners-grid { grid-template-columns: repeat(2, 1fr); gap: 18px 16px; }
+    .partners-grid img { max-height: 64px; }
+    .badge { font-size: .7rem; padding: 4px 10px; }
+    .stream-btns { gap: 6px; }
+    .s-btn { padding: 8px 14px; font-size: .8rem; }
+    .filter-btns { gap: 6px; }
+    .f-btn { padding: 7px 14px; font-size: .78rem; }
+    .org-text { padding: 22px; }
+    .org-visual { min-height: 220px; }
+    
+    .carousel { width: 100%; }
+    .slide { aspect-ratio: auto; min-height: 0; }
+    .slide img { height: auto; }
+    .slide .slide-title { font-size: 1rem; padding: 24px 18px 14px; }
+  }
+
+  @media (max-width: 420px) {
+    .hero h1 { font-size: 1.9rem; }
+    .count-item, .count-sep { font-size: 1.5rem; }
+    .logo img { height: 30px; }
+    .stream-btns { flex-direction: column; align-items: stretch; }
+    .s-btn { width: 100%; }
   }
 </style>
 <base target="_blank">
@@ -466,7 +556,7 @@
 <div class="bg"></div>
 <img class="bg-arrow" src="Arrow.png" alt="">
 
-<header class="glass">
+<header>
   <div class="header-left">
     <div class="logo"><img src="EO'26-2.png" alt="EXPORT ONLINE'26"></div>
   </div>
@@ -506,12 +596,13 @@
     <p>Главная онлайн-конференция об экспорте. Дорогие участники! Эта страница — ваш личный доступ к трансляции.
        Сохраните её в закладки и возвращайтесь в день конференции.</p>
 
-    <div class="countdown">
-      <div class="countdown-block">
-        <div class="count-item"><b id="cd-days">0</b><small>дней</small></div>
-        <div class="count-item"><b id="cd-hours">0</b><small>часов</small></div>
-        <div class="count-item"><b id="cd-mins">0</b><small>минут</small></div>
-        <div class="count-item"><b id="cd-secs">0</b><small>секунд</small></div>
+    <div class="countdown" id="countdownSection">
+      <div class="countdown-block" id="countdownBlock">
+        <span class="count-item" id="cd-hours">00</span>
+        <span class="count-sep">:</span>
+        <span class="count-item" id="cd-mins">00</span>
+        <span class="count-sep">:</span>
+        <span class="count-item" id="cd-secs">00</span>
       </div>
     </div>
   </section>
@@ -520,14 +611,9 @@
 
 <section id="stream" class="stream-section" style="padding-top:0;">
   <div class="glass stream-block">
-    <div class="stream-head">
-      <span class="live">Прямая трансляция</span>
-    </div>
-    
     <div class="stream-frame">
       <script src="https://facecast.net/w/js/iframe.js"></script>
 
-      <!-- Главная сцена (ID: 279u46) -->
       <iframe id="279u46"
               class="stream-iframe active-stream"
               onload="fc_load_iframe(this, 'dynamic_ar')"
@@ -535,7 +621,6 @@
               allow="autoplay; fullscreen"
               allowfullscreen></iframe>
 
-      <!-- Практическая мастерская (ТЕСТ: используем тот же ID) -->
       <iframe id="workshop_test_id"
               class="stream-iframe"
               onload="fc_load_iframe(this, 'dynamic_ar')"
@@ -543,7 +628,6 @@
               allow="autoplay; fullscreen"
               allowfullscreen></iframe>
 
-      <!-- Под капотом (ТЕСТ: используем тот же ID) -->
       <iframe id="hood_test_id"
               class="stream-iframe"
               onload="fc_load_iframe(this, 'dynamic_ar')"
@@ -574,157 +658,210 @@
     </div>
 
     <div class="timeline">
-      <div class="glass t-item" data-track="workshop">
-        <div class="t-time">10:00 – 11:00</div>
-        <div>
-          <span class="track-tag tag-workshop">Практическая мастерская</span>
-          <h4>Экспорт без прекрас: истории российских компаний, которые уже продают онлайн за рубеж</h4>
-          <p>Вводная практическая сессия: с какими барьерами сталкиваются компании, как выбирают рынки, какие ошибки совершают и с чего начинают. Создаёт контекст для дальнейшей программы.</p>
+      <details class="glass t-item" data-track="workshop">
+        <summary class="t-summary">
+          <div class="t-time">10:00 – 10:50</div>
+          <div class="t-info">
+            <span class="track-tag tag-workshop">Практическая мастерская</span>
+            <h4>Экспорт без прекрас: истории российских компаний, которые уже продают онлайн за рубеж</h4>
+          </div>
+        </summary>
+        <div class="t-content">
+          <p>Вводная практическая сессия: с какими барьерами сталкиваются компании, как выбирают рынки, какие ошибки совершают и с чего начинают.</p>
         </div>
-      </div>
+      </details>
 
-      <div class="glass t-item" data-track="main">
-        <div class="t-time">11:00 – 11:20</div>
-        <div>
-          <span class="track-tag tag-main">Главный зал</span>
-          <h4>ОТКРЫТИЕ КОНФЕРЕНЦИИ "Made in Russia: Export online"</h4>
+      <details class="glass t-item" data-track="main">
+        <summary class="t-summary">
+          <div class="t-time">11:00 – 11:20</div>
+          <div class="t-info">
+            <span class="track-tag tag-main">Главный зал</span>
+            <h4>Открытие. Made in Russia: Export Online</h4>
+          </div>
+        </summary>
+        <div class="t-content">
           <p>Экспорт не за горами. Он в онлайне.</p>
         </div>
-      </div>
+      </details>
 
-      <div class="glass t-item" data-track="main">
-        <div class="t-time">11:20 – 12:10</div>
-        <div>
-          <span class="track-tag tag-main">Главный зал</span>
-          <h4>Как зарубежные покупатели узнают о новых брендах: разбор каналов продвижения</h4>
+      <details class="glass t-item" data-track="main">
+        <summary class="t-summary">
+          <div class="t-time">11:30 – 12:20</div>
+          <div class="t-info">
+            <span class="track-tag tag-main">Главный зал</span>
+            <h4>Как зарубежные покупатели узнают о новых брендах: разбор каналов продвижения</h4>
+          </div>
+        </summary>
+        <div class="t-content">
           <p>Поисковая выдача, рекомендации, доверие к бренду и поведение покупателя. Логическое продолжение темы выбора рынка: как попасть в поле зрения аудитории.</p>
         </div>
-      </div>
+      </details>
 
-      <div class="glass t-item" data-track="hood">
-        <div class="t-time">12:10 – 12:30</div>
-        <div>
-          <span class="track-tag tag-hood">Под капотом онлайн-экспорта</span>
-          <h4>Тема от МСП</h4>
+      <details class="glass t-item" data-track="hood">
+        <summary class="t-summary">
+          <div class="t-time">12:20 – 12:40</div>
+          <div class="t-info">
+            <span class="track-tag tag-hood">Под капотом онлайн-экспорта</span>
+            <h4>Инструменты Корпорации МСП для развития международной кооперации и онлайн-торговли</h4>
+          </div>
+        </summary>
+        <div class="t-content">
+            <p>Финансовая и нефинансовая поддержка малого бизнеса, возможности цифровой платформы МСП.РФ и сервиса «Производственная кооперация и сбыт» для поиска спроса и предложения. Обсудим онлайн- и очные переговорные сессии, новые инструменты развития продаж на маркетплейсах, а также успешные примеры создания конкурентоспособных производств в России и выхода на внешние рынки.</p>
         </div>
-      </div>
+      </details>
 
-      <div class="glass t-item" data-track="workshop">
-        <div class="t-time">12:10 – 12:30</div>
-        <div>
-          <span class="track-tag tag-workshop">Практическая мастерская</span>
-          <h4>Экспортёр готов к старту: документы, требования и первые шаги</h4>
+      <details class="glass t-item" data-track="workshop">
+        <summary class="t-summary">
+          <div class="t-time">12:20 – 12:40</div>
+          <div class="t-info">
+            <span class="track-tag tag-workshop">Практическая мастерская</span>
+            <h4>Экспортёр готов к старту: документы, требования и первые шаги</h4>
+          </div>
+        </summary>
+        <div class="t-content">
           <p>Практический чек-лист подготовки к онлайн-экспорту: документы, требования к товару, описание, контент и организационные вопросы.</p>
         </div>
-      </div>
+      </details>
 
-      <div class="glass t-item" data-track="main">
-        <div class="t-time">12:30 – 13:40</div>
-        <div>
-          <span class="track-tag tag-main">Главный зал</span>
-          <h4>Экспорт в онлайне: внутренняя кухня маркетплейсов</h4>
-          <p>Центральная стратегическая сессия. Как выбрать рынок и площадку, оценить требования к продавцу и товару, подготовить бренд и выйти к первой продаже. В начале — роль защиты интеллектуальной собственности и товарного знака; далее — особенности рынков и практические кейсы продавцов Китая, Индии, Юго-Восточной Азии и ОАЭ.</p>
+      <details class="glass t-item" data-track="main">
+        <summary class="t-summary">
+          <div class="t-time">12:40 – 13:40</div>
+          <div class="t-info">
+            <span class="track-tag tag-main">Главный зал</span>
+            <h4>Экспорт в онлайне: внутренняя кухня маркетплейсов</h4>
+          </div>
+        </summary>
+        <div class="t-content">
+          <p>Как выбрать рынок и площадку, оценить требования к продавцу и товару, подготовить бренд и выйти к первой продаже. Роль защиты интеллектуальной собственности и товарного знака, а также особенности рынков Китая, Индии, Юго-Восточной Азии и практические кейсы продавцов.</p>
         </div>
-      </div>
+      </details>
 
-      <div class="glass t-item" data-track="hood">
-        <div class="t-time">13:40 – 14:30</div>
-        <div>
-          <span class="track-tag tag-hood">Под капотом онлайн-экспорта</span>
-          <h4>Дебаты "Нейросети против маркетплейсов: за кем будущее онлайн-продаж?"</h4>
+      <details class="glass t-item" data-track="hood">
+        <summary class="t-summary">
+          <div class="t-time">13:40 – 14:30</div>
+          <div class="t-info">
+            <span class="track-tag tag-hood">Под капотом онлайн-экспорта</span>
+            <h4>Дебаты "Нейросети против маркетплейсов: за кем будущее онлайн-продаж?"</h4>
+          </div>
+        </summary>
+        <div class="t-content">
           <p>Экспертные дебаты о том, как искусственный интеллект меняет электронную торговлю и привычные модели продаж. Станут ли ИИ-ассистенты и интеллектуальные агенты новым каналом поиска и покупки товаров, вытеснив маркетплейсы из прямого взаимодействия с покупателем, или маркетплейсы сохранят лидерство благодаря инфраструктуре, доверию, логистике и доступу к аудитории? Как изменится путь покупателя от поиска товара до оплаты заказа и что это означает для российских экспортёров, выходящих на зарубежные рынки? Эксперты отрасли представят разные точки зрения и обсудят, к каким изменениям бизнесу стоит готовиться.</p>
         </div>
-      </div>
+      </details>
 
-      <div class="glass t-item" data-track="workshop">
-        <div class="t-time">13:40 – 14:30</div>
-        <div>
-          <span class="track-tag tag-workshop">Практическая мастерская</span>
-          <h4>Live commerce: как превратить онлайн-презентацию товара в продажу</h4>
+      <details class="glass t-item" data-track="workshop">
+        <summary class="t-summary">
+          <div class="t-time">13:40 – 14:30</div>
+          <div class="t-info">
+            <span class="track-tag tag-workshop">Практическая мастерская</span>
+            <h4>Live commerce: как превратить онлайн-презентацию товара в продажу</h4>
+          </div>
+        </summary>
+        <div class="t-content">
           <p>Прямые эфиры, демонстрация продукта, взаимодействие с аудиторией и механики покупки. Следующий шаг после привлечения внимания — конверсия в заказ.</p>
         </div>
-      </div>
+      </details>
 
-      <div class="glass t-item" data-track="main">
-        <div class="t-time">14:30 – 15:10</div>
-        <div>
-          <span class="track-tag tag-main">Главный зал</span>
-          <h4>REC TALKS про развитие онлайн-торговли и инструменты господдержки</h4>
+      <details class="glass t-item" data-track="main">
+        <summary class="t-summary">
+          <div class="t-time">14:30 – 15:10</div>
+          <div class="t-info">
+            <span class="track-tag tag-main">Главный зал</span>
+            <h4>REC TALKS</h4>
+          </div>
+        </summary>
+        <div class="t-content">
         </div>
-      </div>
+      </details>
 
-      <div class="glass t-item" data-track="workshop">
-        <div class="t-time">15:10 – 15:30</div>
-        <div>
-          <span class="track-tag tag-workshop">Практическая мастерская</span>
-          <h4>Введение в онлайн-экспорт</h4>
+      <details class="glass t-item" data-track="workshop">
+        <summary class="t-summary">
+          <div class="t-time">15:10 – 15:30</div>
+          <div class="t-info">
+            <span class="track-tag tag-workshop">Практическая мастерская</span>
+            <h4>Введение в онлайн-экспорт с Фондом «Органика»</h4>
+          </div>
+        </summary>
+        <div class="t-content">
         </div>
-      </div>
+      </details>
 
-      <div class="glass t-item" data-track="hood">
-        <div class="t-time">15:10 – 15:30</div>
-        <div>
-          <span class="track-tag tag-hood">Под капотом онлайн-экспорта</span>
-          <h4>Международные платежи: как получить деньги от зарубежного покупателя</h4>
+      <details class="glass t-item" data-track="hood">
+        <summary class="t-summary">
+          <div class="t-time">15:10 – 15:30</div>
+          <div class="t-info">
+            <span class="track-tag tag-hood">Под капотом онлайн-экспорта</span>
+            <h4>Международные платежи: как получить деньги от зарубежного покупателя</h4>
+          </div>
+        </summary>
+        <div class="t-content">
           <p>Платёжные сценарии, расчёты, валютные и операционные ограничения, вопросы выбора доступных инструментов.</p>
         </div>
-      </div>
+      </details>
 
-      <div class="glass t-item" data-track="main">
-        <div class="t-time">15:30 – 16:40</div>
-        <div>
-          <span class="track-tag tag-main">Главный зал</span>
-          <h4>Высокотехнологичный экспорт: как российским инновациям находить покупателей онлайн</h4>
+      <details class="glass t-item" data-track="main">
+        <summary class="t-summary">
+          <div class="t-time">15:30 – 16:40</div>
+          <div class="t-info">
+            <span class="track-tag tag-main">Главный зал</span>
+            <h4>Высокотехнологичный экспорт: как российским инновациям находить покупателей онлайн</h4>
+          </div>
+        </summary>
+        <div class="t-content">
           <p>Особенности вывода технологических продуктов и сложных решений на международные рынки: поиск целевой аудитории, цифровые каналы, партнёрства и масштабирование.</p>
-          <p>Модератор — Василий Зудин, директор по внешнеэкономической деятельности, Центр глобальной ИТ-кооперации</p>
         </div>
-      </div>
+      </details>
 
-      <div class="glass t-item" data-track="workshop">
-        <div class="t-time">16:00 – 16:25</div>
-        <div>
-          <span class="track-tag tag-workshop">Практическая мастерская</span>
-          <h4>Начинающему экспортёру</h4>
+      <details class="glass t-item" data-track="workshop">
+        <summary class="t-summary">
+          <div class="t-time">16:00 – 16:25</div>
+          <div class="t-info">
+            <span class="track-tag tag-workshop">Практическая мастерская</span>
+            <h4>Начинающему экспортёру</h4>
+          </div>
+        </summary>
+        <div class="t-content">
+            <p>Знакомство со Школой экспорта и пособием «Онлайн-экспорт»: участники проверят знания в коротком квизе и разберут практические вопросы — виды маркетплейсов, модели FBM и FBA, особенности цифровой среды Китая, ограничения международной доставки, применение нейросетей в электронной коммерции и ответственность сторон при дропшиппинге.</p>
         </div>
-      </div>
+      </details>
 
-      <div class="glass t-item" data-track="workshop">
-        <div class="t-time">16:40 – 17:05</div>
-        <div>
-          <span class="track-tag tag-workshop">Практическая мастерская</span>
-          <h4>Работа на электронных площадках</h4>
-          <p>Особенности работы на площадке Alibaba.</p>
+      <details class="glass t-item" data-track="workshop">
+        <summary class="t-summary">
+          <div class="t-time">16:40 – 17:05</div>
+          <div class="t-info">
+            <span class="track-tag tag-workshop">Практическая мастерская</span>
+            <h4>Работа на электронных площадках: особенности работы на Alibaba</h4>
+          </div>
+        </summary>
+        <div class="t-content">
         </div>
-      </div>
+      </details>
 
-      <div class="glass t-item" data-track="hood">
-        <div class="t-time">16:40 – 17:05</div>
-        <div>
-          <span class="track-tag tag-hood">Под капотом онлайн-экспорта</span>
-          <h4>Логистика международных онлайн-заказов: от склада до покупателя</h4>
-          <p>Доставка, сроки, стоимость, отслеживание и выбор логистической модели. Что важно предусмотреть до запуска продаж. Как выбрать способ отправки товара?</p>
+      <details class="glass t-item" data-track="hood">
+        <summary class="t-summary">
+          <div class="t-time">16:40 – 17:05</div>
+          <div class="t-info">
+            <span class="track-tag tag-hood">Под капотом онлайн-экспорта</span>
+            <h4>Логистика международных онлайн-заказов: от склада до покупателя</h4>
+          </div>
+        </summary>
+        <div class="t-content">
+          <p>Доставка, сроки, стоимость, отслеживание и выбор логистической модели. Что важно предусмотреть до запуска продаж и как выбрать способ отправки товара?</p>
         </div>
-      </div>
+      </details>
 
-      <div class="glass t-item" data-track="main">
-        <div class="t-time">17:05 – 17:55</div>
-        <div>
-          <span class="track-tag tag-main">Главный зал</span>
-          <h4>Экспорт в соседние страны: Казахстан, Беларусь, Узбекистан (расширить до СНГ)</h4>
-          <p>Российские или локальные маркетплейсы: что выбрать для выхода в СНГ.</p>
+      <details class="glass t-item" data-track="main">
+        <summary class="t-summary">
+          <div class="t-time">17:05 – 18:00</div>
+          <div class="t-info">
+            <span class="track-tag tag-main">Главный зал</span>
+            <h4>Российские или локальные маркетплейсы: что выбрать для выхода в СНГ</h4>
+          </div>
+        </summary>
+        <div class="t-content">
           <p>Сопоставление возможностей площадок и рынков, включая страны СНГ и Азии; выбор следующего рынка после первых успешных продаж. Финальный практический блок о масштабировании.</p>
         </div>
-      </div>
-
-      <div class="glass t-item" data-track="main">
-        <div class="t-time">17:55 – 18:00</div>
-        <div>
-          <span class="track-tag tag-main">Заключение</span>
-          <h4>Заключение</h4>
-        </div>
-      </div>
-    </div>
-  </section>
+      </details>
 
   <section id="partners">
     <h2 class="section-title">Партнёры</h2>
@@ -759,7 +896,6 @@
     <p class="section-sub">Попробуйте наши интерактивы прямо во время конференции</p>
 
     <div class="grid-3wide">
-      <!-- ====== ВСТАВЬТЕ ССЫЛКУ 1 (Экспорт по лицу) в href ниже ====== -->
       <a href="#" class="flip-card" title="Экспорт по лицу">
         <div class="flip-inner">
           <div class="flip-face flip-front">
@@ -773,7 +909,6 @@
         </div>
       </a>
 
-      <!-- ====== ВСТАВЬТЕ ССЫЛКУ 2 (Инструменты менеджера маркетплейсов) в href ниже ====== -->
       <a href="#" class="flip-card" title="Инструменты менеджера маркетплейсов">
         <div class="flip-inner">
           <div class="flip-face flip-front">
@@ -787,7 +922,6 @@
         </div>
       </a>
 
-      <!-- ====== ВСТАВЬТЕ ССЫЛКУ 3 (Расскажи РЭЦ) в href ниже ====== -->
       <a href="#" class="flip-card" title="Расскажи РЭЦ">
         <div class="flip-inner">
           <div class="flip-face flip-front">
@@ -807,24 +941,20 @@
     <h2 class="section-title">Полезное</h2>
     <p class="section-sub">Инструменты, которые уже доступны</p>
 
-    <div class="carousel">
+    <div class="carousel" id="carousel">
       <div class="slides" id="slides">
-        <!-- ====== ВСТАВЬТЕ ССЫЛКУ НА БАННЕР 1 (podbor.png) ====== -->
         <a class="slide" href="#">
           <img src="podbor.png" alt="Подбор">
           <div class="slide-title">Подбор</div>
         </a>
-        <!-- ====== ВСТАВЬТЕ ССЫЛКУ НА БАННЕР 2 (natsmag.png) ====== -->
         <a class="slide" href="#">
           <img src="natsmag.png" alt="Национальный магазин">
           <div class="slide-title">Национальный магазин</div>
         </a>
-        <!-- ====== ВСТАВЬТЕ ССЫЛКУ НА БАННЕР 3 (exportn.png) ====== -->
         <a class="slide" href="#">
           <img src="exportn.png" alt="Экспорт">
           <div class="slide-title">Экспорт</div>
         </a>
-        <!-- ====== ВСТАВЬТЕ ССЫЛКУ НА БАННЕР 4 (ripexport.png) ====== -->
         <a class="slide" href="#">
           <img src="ripexport.png" alt="RIP Export">
           <div class="slide-title">RIP Export</div>
@@ -904,27 +1034,37 @@
 </footer>
 
 <script>
+  /* --- Таймер --- */
   const eventDate = new Date("2026-12-10T10:00:00+03:00");
 
   function tick() {
     const diff = eventDate - new Date();
+    const countdownSection = document.getElementById("countdownSection");
+    
     if (diff <= 0) {
-      document.querySelector(".countdown-block").innerHTML =
-        '<b style="font-size:1.4rem;">Трансляция началась!</b>';
+      countdownSection.style.display = "none";
       return;
     }
-    const d = Math.floor(diff / 864e5),
-          h = Math.floor(diff / 36e5) % 24,
-          m = Math.floor(diff / 6e4) % 60,
-          s = Math.floor(diff / 1e3) % 60;
-    document.getElementById("cd-days").textContent  = d;
-    document.getElementById("cd-hours").textContent = String(h).padStart(2, "0");
-    document.getElementById("cd-mins").textContent  = String(m).padStart(2, "0");
-    document.getElementById("cd-secs").textContent  = String(s).padStart(2, "0");
+    
+    // Рассчитываем часы, минуты, секунды (без дней)
+    const totalHours = Math.floor(diff / 36e5);
+    const h = totalHours % 24; // Только часы в текущем дне? Нет, лучше показывать общее количество часов
+    // На самом деле, если дней много, в формате ЧЧ:ММ:СС часы будут большими.
+    // Обычно в таких таймерах показывают общее количество часов, если дней не показываем.
+    // Но если дней много (например, 365), это будет 8760 часов. Вполне ок.
+    
+    const hours = Math.floor(diff / 36e5);
+    const m = Math.floor(diff / 6e4) % 60;
+    const s = Math.floor(diff / 1e3) % 60;
+    
+    document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
+    document.getElementById("cd-mins").textContent = String(m).padStart(2, "0");
+    document.getElementById("cd-secs").textContent = String(s).padStart(2, "0");
   }
   tick();
   setInterval(tick, 1000);
 
+  /* --- Меню --- */
   function toggleMenu(e) {
     e.stopPropagation();
     document.getElementById("menuDropdown").classList.toggle("open");
@@ -941,34 +1081,27 @@
     });
   });
 
-  /* --- Переключение эфиров --- */
-  // Сопоставляем ключи кнопок с ID наших фреймов
+  /* --- Трансляции --- */
   const streamFrameIds = {
     main:     "279u46",
-    workshop: "workshop_test_id", // <-- при получении нового ID заменить здесь
-    hood:     "hood_test_id"      // <-- при получении нового ID заменить здесь
+    workshop: "workshop_test_id",
+    hood:     "hood_test_id"
   };
 
   function setStream(key, btn) {
-    // 1. Скрываем все фреймы
     document.querySelectorAll(".stream-iframe").forEach(frame => {
       frame.classList.remove("active-stream");
     });
-
-    // 2. Показываем нужный
     const activeFrameId = streamFrameIds[key];
     if (activeFrameId) {
       const activeFrame = document.getElementById(activeFrameId);
-      if (activeFrame) {
-        activeFrame.classList.add("active-stream");
-      }
+      if (activeFrame) activeFrame.classList.add("active-stream");
     }
-
-    // 3. Переключаем активную кнопку
     document.querySelectorAll(".s-btn").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
   }
 
+  /* --- Фильтр программы --- */
   function filterProgram(track, btn) {
     document.querySelectorAll(".t-item").forEach(item => {
       item.classList.toggle("hidden", track !== "all" && item.dataset.track !== track);
@@ -977,17 +1110,97 @@
     btn.classList.add("active");
   }
 
+  /* --- Карусель и свайпы --- */
   let currentSlide = 0;
   const totalSlides = 4;
+  const slidesContainer = document.getElementById("slides");
+  const carousel = document.getElementById("carousel");
 
   function goToSlide(i) {
     currentSlide = (i + totalSlides) % totalSlides;
-    document.getElementById("slides").style.transform = "translateX(-" + currentSlide * 100 + "%)";
+    slidesContainer.style.transform = `translateX(-${currentSlide * 100}%)`;
     document.querySelectorAll(".dot").forEach((d, idx) =>
       d.classList.toggle("active", idx === currentSlide));
   }
 
-  setInterval(() => goToSlide(currentSlide + 1), 5000);
+  let autoSlide = setInterval(() => goToSlide(currentSlide + 1), 5000);
+
+  function resetAutoSlide() {
+    clearInterval(autoSlide);
+    autoSlide = setInterval(() => goToSlide(currentSlide + 1), 5000);
+  }
+
+  let startX = 0;
+  let isDragging = false;
+
+  // Touch события
+  carousel.addEventListener("touchstart", (e) => {
+    startX = e.touches[0].clientX;
+    isDragging = true;
+    clearInterval(autoSlide); // Пауза при свайпе
+  }, { passive: true });
+
+  carousel.addEventListener("touchmove", (e) => {
+    if (!isDragging) return;
+    const diff = e.touches[0].clientX - startX;
+    if (Math.abs(diff) > 10) {
+       // Можно добавить визуальную отдачу, но пока просто фиксируем жест
+    }
+  }, { passive: true });
+
+  carousel.addEventListener("touchend", (e) => {
+    if (!isDragging) return;
+    isDragging = false;
+    const endX = e.changedTouches[0].clientX;
+    const diff = startX - endX;
+    if (diff > 50) { // Свайп влево
+      goToSlide(currentSlide + 1);
+    } else if (diff < -50) { // Свайп вправо
+      goToSlide(currentSlide - 1);
+    }
+    resetAutoSlide();
+  });
+
+  // Mouse события
+  carousel.addEventListener("mousedown", (e) => {
+    startX = e.clientX;
+    isDragging = true;
+    clearInterval(autoSlide);
+    e.preventDefault(); // Предотвращаем выделение текста
+  });
+
+  carousel.addEventListener("mousemove", (e) => {
+    if (!isDragging) return;
+  });
+
+  carousel.addEventListener("mouseup", (e) => {
+    if (!isDragging) return;
+    isDragging = false;
+    const endX = e.clientX;
+    const diff = startX - endX;
+    if (diff > 50) {
+      goToSlide(currentSlide + 1);
+    } else if (diff < -50) {
+      goToSlide(currentSlide - 1);
+    }
+    resetAutoSlide();
+  });
+
+  carousel.addEventListener("mouseleave", () => {
+    if (isDragging) {
+      isDragging = false;
+      resetAutoSlide();
+    }
+  });
+
+  // Если пользователь начал тянуть ссылку, отменяем переход
+  carousel.querySelectorAll('.slide').forEach(slide => {
+    slide.addEventListener('click', (e) => {
+      if (Math.abs(startX - e.clientX) > 10) {
+        e.preventDefault();
+      }
+    });
+  });
 </script>
 
 </body>
